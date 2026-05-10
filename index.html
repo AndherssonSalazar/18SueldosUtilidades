@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 Sueldos de Utilidades — Donde trabajan los mejores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏆 Ranking de Utilidades Perú</div>
+  <h1>Las Empresas que Más<br>Pagan — 18 sueldos de Utilidades</h1>
+  <p>Directorio inteligente de empleadores con historial de utilidades sostenidas. Tu próximo gran empleo está aquí.</p>
+  <div class="hero-stats" id="heroStats">
+    <div class="stat-box"><div class="num" id="statTotal">—</div><div class="lbl">Empresas</div></div>
+    <div class="stat-box"><div class="num" id="statLatest">—</div><div class="lbl">Con utilidades en <span id="latestYearLbl">2026</span></div></div>
+    <div class="stat-box"><div class="num" id="statRubros">—</div><div class="lbl">Sectores</div></div>
+  </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="filter-group">
+    <span class="filter-label">Sector:</span>
+    <button class="filter-btn active" data-rubro="ALL">Todos</button>
+    <!-- dynamic buttons injected here -->
+  </div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar empresa...">
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div id="loadingState" class="loading">
+    <div class="loading-spinner"></div>
+    Cargando empresas…
+  </div>
+
+  <div id="appContent" style="display:none">
+
+    <!-- PRIMARY RANKING -->
+    <div class="section-header">
+      <div>
+        <span class="section-tag" id="primaryTag">⭐ Ranking <span id="rankYear">2026</span></span>
+        <div class="section-title">Empresas que pagan 18 sueldos de Utilidades</div>
+        <div class="section-sub" id="rankSubtitle">Estas empresas reparten el máximo monto de utilidades a sus trabajadores</div>
+      </div>
+      <div class="sort-wrapper" id="sortWrapper">
+        <button id="sortBtn" class="sort-btn" onclick="toggleSortMenu()">
+          <span id="sortLabel">⭐ Ranking</span> <span id="sortArrow">↕</span>
+        </button>
+        <div id="sortMenu" class="sort-menu">
+          <div class="sort-opt" data-sort="ranking" data-dir="desc">⭐ Ranking (mayor primero)</div>
+          <div class="sort-opt" data-sort="ranking" data-dir="asc">⭐ Ranking (menor primero)</div>
+          <div class="sort-opt" data-sort="alpha" data-dir="asc">🔤 Alfabético A → Z</div>
+          <div class="sort-opt" data-sort="alpha" data-dir="desc">🔤 Alfabético Z → A</div>
+          <div class="sort-opt" data-sort="year" data-dir="desc">📅 Año (más reciente primero)</div>
+          <div class="sort-opt" data-sort="year" data-dir="asc">📅 Año (más antiguo primero)</div>
+        </div>
+      </div>
+    </div>
+    <div class="ranking-layout">
+      <div class="cards-grid" id="cardsGrid"></div>
+      <aside class="fuentes-panel" id="fuentesPanel">
+        <div class="fuentes-header">📚 Fuentes por Año</div>
+        <div id="fuentesList" class="fuentes-list">
+          <div class="fuentes-loading">Cargando fuentes…</div>
+        </div>
+      </aside>
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="icon">🔍</div>
+      <p>No se encontraron empresas con ese filtro.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- EXTRA COMPANIES -->
+    <div class="extra-section">
+      <div class="section-header" style="margin-bottom:0">
+        <div>
+          <span class="section-tag">➕ Más Opciones</span>
+          <div class="section-title">Otras Empresas Recomendadas</div>
+          <div class="section-sub">Empleadores de excelencia</div>
+        </div>
+        <div class="sort-wrapper" id="sortWrapperExtra">
+          <button class="sort-btn" onclick="toggleSortMenuExtra()">
+            <span id="sortLabelExtra">🔤 Alfabético</span>
+            <span id="sortArrowExtra">↕</span>
+          </button>
+          <div class="sort-menu" id="sortMenuExtra">
+            <div class="sort-opt-extra active" data-dir="asc">🔤 Alfabético A → Z</div>
+            <div class="sort-opt-extra" data-dir="desc">🔤 Alfabético Z → A</div>
+          </div>
+        </div>
+      </div>
+      <div class="extra-grid" id="extraGrid"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Fuente: Fondo Empleo</p>
+  <p>Creado por <a href="https://andherssonsalazar.github.io"><strong>Andhersson Salazar</strong></a> comunicate conmigo a andhersson.salazar@gmail.com</p>
+</footer>
+
+<script src="xlsx.full.min.js"></script>
+<script src="Script.js"></script>
+</body>
+</html>
